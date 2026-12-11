@@ -1,0 +1,31 @@
+# Qt Creator shadow build folders and user settings
+build/
+build-*/
+*.pro.user
+*.pro.user.*
+Makefile*
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# R Markdown rendered outputs and temporary caches
+*_files/
+*_cache/
+*.knit.md
+*.utf8.md
+*.html
+*.pdf
+
+# macOS and Windows system files
+.DS_Store
+Thumbs.db
+._*
+
+# HTI associated files
+htidata.cpp
+htidata.h
+internal_sonar.pri

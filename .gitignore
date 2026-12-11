@@ -26,6 +26,5 @@ Thumbs.db
 ._*
 
 # HTI associated files
-htidata.cpp
-htidata.h
+htidata*
 internal_sonar.pri

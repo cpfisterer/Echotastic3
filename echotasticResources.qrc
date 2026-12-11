@@ -1,0 +1,13 @@
+ <!DOCTYPE RCC><RCC version="1.0">
+ <qresource>
+     <file>images/EchotasticIcon256.png</file>
+     <file>images/EchotasticIcon128.png</file>
+     <file>images/Inverse logo.png</file>
+     <file>images/Transparent Logo.png</file>
+     <file>images/Transparent Logo2.png</file>
+     <file>images/DIDSON.png</file>
+     <file>images/Side Scan.png</file>
+     <file>text/About.html</file>
+     <file>text/VersionHistory.html</file>
+ </qresource>
+ </RCC>

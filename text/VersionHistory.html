@@ -1,0 +1,111 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2775.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: justify; font: 12.0px Times; -webkit-text-stroke: #000000}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">Version 3.0.b23 Compiled 12/11/26</span></p>
+<p class="p1"><span class="s1">In preparation for open sourcing, removed files associated with HTI sonar data at manufacture’s request.<span class="Apple-converted-space">  </span>Added macros to make it easier to maintain this open source version and an internal version with HTI data included.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Version 3.0.b22 Compiled 4/30/26</span></p>
+<p class="p1"><span class="s1">Added preliminary support for reading BioSonics DT4 files.<span class="Apple-converted-space">  </span>This currently only works with file version 4.2.3 and has seen limited testing.<span class="Apple-converted-space">  </span>It currently only reads data from the first channel.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Version 3.0.b21 Compiled 3/11/26</span></p>
+<p class="p1"><span class="s1">Added the option to load a text file output from the Fisheye tracker.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Version 3.0.b20 Compiled 4/16/25</span></p>
+<p class="p1"><span class="s1">There was an issue with the way keystrokes were handled which prevented using backspace in any control.<span class="Apple-converted-space">  </span>Backspace would only delete selected marks.<span class="Apple-converted-space">  </span>There is now a check that if the echogram is the active window, it intercepts backspace.<span class="Apple-converted-space">  </span>If it is not the active window, other controls can process backspace.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Version 3.0.b19 Compiled 1/23/25</span></p>
+<p class="p1"><span class="s1">The Marks dialog window now shows the total number of marks, the number of upstream, and the number of downstream.<span class="Apple-converted-space">  </span>Increased the upper limit of the time scaler to 10, was 4 previously.<span class="Apple-converted-space">  </span>Added a menu option to allow the user to set whether to redraw the entire echogram or just the updated rectangle.<span class="Apple-converted-space">  </span>Redrawing the entire screen should eliminate the white lines when scrolling, but may suffer a performance penalty with older machines.<span class="Apple-converted-space">  </span>Drawing a selection rectangle has been changed to require the right mouse button to be held down rather than left.<span class="Apple-converted-space">  </span>Using the left was problematic when trying to mark high densities of fish as it would often lead to inadvertent selection boxes.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Version 3.0.b18 Compiled 11/18/24</span></p>
+<p class="p1"><span class="s1">Updated codebase to compile using Qt 6.8.<span class="Apple-converted-space">  </span>Some member functions for QString and QDateTime had been removed and the calls had to be changed.<span class="Apple-converted-space">  </span>Also set ARIS data to convert the times to UTC to hopefully eliminate issues with timezones.<span class="Apple-converted-space">  </span>Changed the default image filter for the echogram to no filter.<span class="Apple-converted-space">  </span>Added the ability to freeze the video so that it doesn’t track the echogram to make it easier to measure fish.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Version 3.0.b16 Compiled 6/20/24</span></p>
+<p class="p1"><span class="s1">Changed echogram drawing so that when any portion of the echogram view is redrawn, it now redraws the entire visible space rather than just the area that has changed.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Version 3.0.b15 Compiled 6/8/24</span></p>
+<p class="p1"><span class="s1">Added an option to reverse the color scale of the angle echogram.<span class="Apple-converted-space">  </span>This makes it possible to have the color gradient for upstream fish to be the same on both banks of the river.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Version 3.0.b14 Compiled 6/30/23</span></p>
+<p class="p1"><span class="s1">Reads the file format from the Simrad EK80 software.<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Version 3.0.b13 Compiled 10/14/20</span></p>
+<p class="p1"><span class="s1">Cleaned up compiler warnings for old type casting and implicit type casting.<span class="Apple-converted-space">  </span>This does not change the program operations but it now compiles cleanly.<span class="Apple-converted-space">  </span>Upgraded Qt to 5.15.1.<span class="Apple-converted-space">  </span>Dark mode a bit more complete.<span class="Apple-converted-space">  </span>If application is started from command line or batch file with the following command: start Echotastic3.exe -platform windows:darkmode=1, the title bar will now be black instead of white in dark mode. Ruler markers and 2d plots get colors from current theme<span class="Apple-converted-space">  </span>Application has also been compiled and runs on Linux.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">Version 3.0.b12 Compiled 4/15/19</span></p>
+<p class="p1"><span class="s1">Changed for dark mode. Now uses a color palette instead of CSS and custom icons.</span></p>
+<p class="p1"><span class="s1">Version 3.0.b11 Compiled 4/12/19</span></p>
+<p class="p1"><span class="s1">Added dark mode for Windows 10 computers that are set to use the dark theme.</span></p>
+<p class="p1"><span class="s1">Version 3.0.b10 Compiled 3/28/19</span></p>
+<p class="p1"><span class="s1">Rearranged layout of video window so that controls are more compact.<span class="Apple-converted-space">  </span>Made the row height of the marks tables shorter to fit more rows on the screen.<span class="Apple-converted-space">  </span>Removed the color specifications from the version history and about html files for better interoperability with light and dark modes in the about dialog.</span></p>
+<p class="p1"><span class="s1">Version 3.0.b9 Compiled 7/18/18</span></p>
+<p class="p1"><span class="s1">Echogram now scrolls back to the beginning after opening a new file.<span class="Apple-converted-space">  </span>Home and End keys will jump to the beginning and end of echogram.</span></p>
+<p class="p1"><span class="s1">Version 3.0.b8 Compiled 4/17/18</span></p>
+<p class="p1"><span class="s1">Added minimum and maximum ranges in the settings.<span class="Apple-converted-space">  </span>Only data within these bounds will be displayed and only marks within these bounds will be accepted.</span></p>
+<p class="p1"><span class="s1">Version 3.0.b7 Compiled 1/18/2018</span></p>
+<p class="p1"><span class="s1">Pressing cancel from settings dialog now correctly reverts all settings back to previous.<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">Selecting save before opening a file no longer crashes program.</span></p>
+<p class="p1"><span class="s1">Target strength computation of HTI data corrected.</span></p>
+<p class="p1"><span class="s1">When changes to DIDSON or ARIS settings are made that require the file to be reloaded to take effect, user is now prompted to reload file.</span></p>
+<p class="p1"><span class="s1">Added option to export sample data to a text file for processing in other software such as R.</span></p>
+<p class="p1"><span class="s1">If windows are spread over multiple monitors, removing a monitor will now result in all windows showing on remaining monitor(s).<span class="Apple-converted-space">  </span>The fixes in 3.0.b6 didn’t quite address this well enough.</span></p>
+<p class="p1"><span class="s1">Version 3.0.b6 Compiled 12/1/2015</span></p>
+<p class="p1"><span class="s1">Checks to ensure windows are placed within viewable area of current monitor configuration.<span class="Apple-converted-space">  </span>This corrects a situation where a window might not be visible if the resolution changed or if a monitor from an extended desktop is no longer available.</span></p>
+<p class="p1"><span class="s1">Version 3.0b5 Compiled 1/30/2015</span></p>
+<p class="p1"><span class="s1">Read the flag for telephoto lens in ARIS file from first frame instead of master header.<span class="Apple-converted-space">  </span>Collection settings window now shows more parameters</span></p>
+<p class="p1"><span class="s1">Version 3.0b4 Compiled 7/4/2014</span></p>
+<p class="p1"><span class="s1">Fixed a bug in implementing the sample mode in simrad data.</span></p>
+<p class="p1"><span class="s1">Version 3.0b3 Compiled 7/2/2014</span></p>
+<p class="p1"><span class="s1">Changed to always prompt to save file even if nothing has changed.<span class="Apple-converted-space">  </span>This is to help ensure even files with zero counts are exported.</span></p>
+<p class="p1"><span class="s1">Version 3.0b2 Compiled 6/28/2014</span></p>
+<p class="p1"><span class="s1">Corrects the HTI gain displayed in the the collection settings window.</span></p>
+<p class="p1"><span class="s1">Version 3.0b1 Compiled 11/4/2013</span></p>
+<p class="p1"><span class="s1">Corrects bug that led to crashing when opening ARIS data.</span></p>
+<p class="p3"><span class="s1">Version 3.0b1 Compiled 10/4/2012</span></p>
+<p class="p3"><span class="s1">Imports ARIS file format.<span class="Apple-converted-space">  </span>Corrected Simrad times to give UTC times instead of local timezone times.<span class="Apple-converted-space">  </span>Previously 8 hours were added which made it specific to Alaska Time, now should work anywhere.</span></p>
+<p class="p3"><span class="s1">Version 2.5.15 Compiled 1/25/2012</span></p>
+<p class="p3"><span class="s1">Changed the method of creating the echogram and video image to call scaline() instead of setPixel().<span class="Apple-converted-space">  </span>This should be a bit more efficient.</span></p>
+<p class="p3"><span class="s1">Version 2.5.14 Compiled 8/15/2011</span></p>
+<p class="p3"><span class="s1">Added ability to right click on the mark table to bring up a contextual menu with the option to copy the table to the clipboard so that the data can be pasted directly into Excel (or other software).</span></p>
+<p class="p3"><span class="s1">Version 2.5.13 Compiled 7/28/2011</span></p>
+<p class="p3"><span class="s1">Mark data can now be sorted by column.<span class="Apple-converted-space">  </span>Defaults to sorting by operator when application is started.</span></p>
+<p class="p3"><span class="s1">Version 2.5.12 Compiled 7/17/2011</span></p>
+<p class="p3"><span class="s1">Updated so that only prompts the user to save if the file has been modified without being saved when opening a new file or quitting the application.<span class="Apple-converted-space">  </span>Now shows the file name in the progress dialog when opening EdgeTech data.</span></p>
+<p class="p3"><span class="s1">Version 2.5.11 Compiled 6/15/2011</span></p>
+<p class="p3"><span class="s1">Previous bug not completely eliminated, it should be squashed now!</span></p>
+<p class="p3"><span class="s1">Version 2.5.10 Compiled 6/11/2011</span></p>
+<p class="p3"><span class="s1">Fixed a bug where clicking after dragging a selection window no longer allowed mark creation.</span></p>
+<p class="p3"><span class="s1">Version 2.5.9 Compiled 5/12/2011</span></p>
+<p class="p3"><span class="s1">Added a menu option to display lengths below marks.<span class="Apple-converted-space">  </span>Added a display lengths flag to the saved settings.<span class="Apple-converted-space">  </span>Added the ability to save multiple configurations.<span class="Apple-converted-space">  </span>The program defaults to open the last used configuration when started.</span></p>
+<p class="p3"><span class="s1">Version 2.5.8 Compiled 5/10/2011</span></p>
+<p class="p3"><span class="s1">Added a feature to export a subset of the data.</span></p>
+<p class="p3"><span class="s1">Version 2.5.7 Compiled 4/7/2011</span></p>
+<p class="p3"><span class="s1">Fixed a small bug with rotating the echogram what caused the labels to be inverted. Modified the color of the range indicators in the time and range rulers to be a slightly lighter blue.<span class="Apple-converted-space">  </span>Changed the time ruler to reflect actual sample time instead of elapsed time.<span class="Apple-converted-space">  </span>The status bar now shows the actual time instead of elapsed minutes as well.</span></p>
+<p class="p3"><span class="s1">Version 2.5.6 Compiled 4/5/2011</span></p>
+<p class="p3"><span class="s1">Implemented the DIDSON DDF 4 file format.<span class="Apple-converted-space">  </span>Not all fields are read, but the critical ones are.<span class="Apple-converted-space">  </span>Fixed a bug with selecting marks in the echogram.<span class="Apple-converted-space">  </span>Added setting to change the color of the range indicator in the video window.<span class="Apple-converted-space">  </span>Modified file progress dialog to show name of the file being read.<span class="Apple-converted-space">  </span>Position indicator in the rulers of the echogram now show triangles to better indicate cursor location.<span class="Apple-converted-space">   </span></span></p>
+<p class="p3"><span class="s1">Version 2.5.5 Compiled 3/8/2011</span></p>
+<p class="p3"><span class="s1">Selecting targets in the Marks Dialog now scrolls to the first selected mark in the echogram.</span></p>
+<p class="p3"><span class="s1">Version 2.5.4 Compiled 1/20/2011</span></p>
+<p class="p3"><span class="s1">Added icons for DIDSON and side-scan in their respective settings tab.</span></p>
+<p class="p3"><span class="s1">Version 2.5.3 Compiled 1/19/2011</span></p>
+<p class="p3"><span class="s1">Added a user customizable color palette.<span class="Apple-converted-space">  </span>This again changes the Settings.cfg file.<span class="Apple-converted-space">  </span>Corrected a bug in the median filter in edge conditions.</span></p>
+<p class="p3"><span class="s1">Version 2.5.2 Compiled 1/18/2011</span></p>
+<p class="p3"><span class="s1">Modified the progress dialog boxes for opening files and tracking.<span class="Apple-converted-space">  </span>No longer shows the abort button (it wasn't used anyway) and updates the text to reflect the stage of the process.</span></p>
+<p class="p3"><span class="s1">Version 2.5.1 Compiled 1/13/2011</span></p>
+<p class="p3"><span class="s1">Initial implementation of the AB Tracker.<span class="Apple-converted-space">  </span>Automation tab populated with all the parameters of the AB tracker.<span class="Apple-converted-space">  </span>Echotastic currently only uses the X and Z dimensions for tracking since Y isn't as useful for side-looking riverine situations.<span class="Apple-converted-space">  </span>This could be changed at a later date.<span class="Apple-converted-space">  </span>The Settings.cfg file format has changed and now stores AB Tracker settings for each setting.<span class="Apple-converted-space">  </span>Old configuration files will no longer work and should be discarded. <span class="Apple-converted-space"> </span></span></p>
+<p class="p3"><span class="s1">Version 2.5.0 Compiled 11/22/2010</span></p>
+<p class="p3"><span class="s1">New about window with credits and version history tabs. Version history and credits maintained in separate html resource files. This version also changes the version numbers. The first digit is the major version number, the second number minor version number, and the third digit references the patches and increments with each build that is released.<span class="Apple-converted-space">  </span>This version has significant additions/improvements over prior Echotastic 2 versions including: refactored the way image filters are applied to allow the ability to dynamically add or remove filters; added a box in the settings dialog for selecting median, lowpass or gaussian filters; implemented simple automated marking; added the ability to select multiple files for connivence when processing multiple files or batch processing; changed the EdgeTech data import routines to only use every other digital sample to improve performance.<span class="Apple-converted-space">  </span>Given the high sample rate, this should be acceptable.</span></p>
+</body>
+</html>

@@ -1,0 +1,12 @@
+Developed by:
+	Carl T. Pfisterer
+	Alaska Department of Fish & Game
+
+With contributions from:
+	Bruce McIntosh
+	Roger Dunbar
+	Malcolm McEwen
+	Jody Lozori
+and the crews of the Aniak, Anvik, Eagle, Pilot Station, and Sheenjek sonar projects
+
+Developed using the Qt application frameworks (http://qt.nokia.com)

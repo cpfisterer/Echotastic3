@@ -19,7 +19,7 @@ header-includes:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-OSImages = "Windows"
+OSImages = "Windows"    #Change to MacOS or Linux to knit with screenshots from those operating systems.
 imageDir = paste0("../images/",OSImages,"Screenshots/")
 exampleDir = "../images/GeneralScreenshots/"
 echotasticVersion = "3.0"

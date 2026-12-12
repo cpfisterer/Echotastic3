@@ -24,6 +24,7 @@ Makefile*
 .DS_Store
 Thumbs.db
 ._*
+*.dmg
 
 # HTI associated files
 htidata*

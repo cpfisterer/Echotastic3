@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.10.11)  23 JUN 2026 09:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.10.11)  11 DEC 2026 15:56
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -407,7 +407,7 @@ File: bkm-pdftex.def 2020-11-06 v1.29 bookmark driver for pdfTeX (HO)
 )) (/usr/local/texlive/2022/texmf-dist/tex/latex/xurl/xurl.sty
 Package: xurl 2022/01/09 v 0.10 modify URL breaks
 )
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 88
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 92
 .
 (/usr/local/texlive/2022/texmf-dist/tex/latex/lm/t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -418,24 +418,24 @@ File: l3backend-pdftex.def 2022-02-07 L3 backend support: PDF output (pdfTeX)
 ) (./EchotasticManualMarkdown.aux)
 \openout1 = `EchotasticManualMarkdown.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 88.
-LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
 (/usr/local/texlive/2022/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count303
@@ -491,18 +491,18 @@ e
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \microtypecontext on input line 88.
-Package microtype Info: Applying patch `item' on input line 88.
-Package microtype Info: Applying patch `toc' on input line 88.
-Package microtype Info: Applying patch `eqnum' on input line 88.
-Package microtype Info: Applying patch `footnote' on input line 88.
+LaTeX Info: Redefining \microtypecontext on input line 92.
+Package microtype Info: Applying patch `item' on input line 92.
+Package microtype Info: Applying patch `toc' on input line 92.
+Package microtype Info: Applying patch `eqnum' on input line 92.
+Package microtype Info: Applying patch `footnote' on input line 92.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using protrusion set `basicmath'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 88.
+LaTeX Info: Redefining \showhyphens on input line 92.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -510,7 +510,7 @@ Package microtype Info: No adjustment of character kerning.
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-Package hyperref Info: Link coloring OFF on input line 88.
+Package hyperref Info: Link coloring OFF on input line 92.
 (/usr/local/texlive/2022/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
 (/usr/local/texlive/2022/texmf-dist/tex/latex/refcount/refcount.sty
@@ -522,48 +522,48 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count309
 )
-LaTeX Info: Redefining \ref on input line 88.
-LaTeX Info: Redefining \pageref on input line 88.
-LaTeX Info: Redefining \nameref on input line 88.
+LaTeX Info: Redefining \ref on input line 92.
+LaTeX Info: Redefining \pageref on input line 92.
+LaTeX Info: Redefining \nameref on input line 92.
 <../images/EchotasticLogo.png, id=4, 425.59pt x 428.60126pt>
 File: ../images/EchotasticLogo.png Graphic file (type png)
 <use ../images/EchotasticLogo.png>
-Package pdftex.def Info: ../images/EchotasticLogo.png  used on input line 90.
+Package pdftex.def Info: ../images/EchotasticLogo.png  used on input line 94.
 (pdftex.def)             Requested size: 341.43306pt x 343.86899pt.
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 9
-0.
+4.
 (/usr/local/texlive/2022/texmf-dist/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 9
-0.
+4.
 (/usr/local/texlive/2022/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-90.
+94.
 (/usr/local/texlive/2022/texmf-dist/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-90.
+94.
 (/usr/local/texlive/2022/texmf-dist/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 90.
+(Font)              <12> on input line 94.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 90.
+(Font)              <8> on input line 94.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 90.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 90.
+(Font)              <6> on input line 94.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 94.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (/usr/local/texlive/2022/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 90.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 94.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
@@ -574,20 +574,20 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 File: ../images/ADF&G BW Transparent 3.png Graphic file (type png)
 <use ../images/ADF&G BW Transparent 3.png>
 Package pdftex.def Info: ../images/ADF&G BW Transparent 3.png  used on input li
-ne 93.
+ne 97.
 (pdftex.def)             Requested size: 93.94957pt x 93.7094pt.
 [1
 
 {/usr/local/texlive/2022/texmf-var/fonts/map/pdftex/updmap/pdftex.map} <../imag
 es/EchotasticLogo.png> <../images/ADF&G BW Transparent 3.png>]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 107.
+(Font)              <10> on input line 111.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 107.
+(Font)              <7> on input line 111.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 107.
+(Font)              <5> on input line 111.
 
-Underfull \hbox (badness 10000) in paragraph at lines 99--108
+Underfull \hbox (badness 10000) in paragraph at lines 103--112
 
  []
 
@@ -596,259 +596,259 @@ Underfull \hbox (badness 10000) in paragraph at lines 99--108
 \openout3 = `EchotasticManualMarkdown.toc'.
 
 [4]
-Underfull \hbox (badness 10000) in paragraph at lines 119--120
+Underfull \hbox (badness 10000) in paragraph at lines 123--124
 
  []
 
 [5]
 <EchotasticManualMarkdown_files/64765104cd9579836aa822398c20eecbb4647f78.png, i
-d=141, 2451.1575pt x 1507.13063pt>
+d=142, 2451.1575pt x 1507.13063pt>
 File: EchotasticManualMarkdown_files/64765104cd9579836aa822398c20eecbb4647f78.p
 ng Graphic file (type png)
 <use EchotasticManualMarkdown_files/64765104cd9579836aa822398c20eecbb4647f78.pn
 g>
 Package pdftex.def Info: EchotasticManualMarkdown_files/64765104cd9579836aa8223
-98c20eecbb4647f78.png  used on input line 127.
+98c20eecbb4647f78.png  used on input line 131.
 (pdftex.def)             Requested size: 2451.15155pt x 1507.12695pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 139--140
+Underfull \hbox (badness 10000) in paragraph at lines 143--144
 
  []
 
 [6 <./EchotasticManualMarkdown_files/64765104cd9579836aa822398c20eecbb4647f78.p
 ng>]
-<../images/GeneralScreenshots/Measuring.png, id=148, 194.7275pt x 182.6825pt>
+<../images/GeneralScreenshots/Measuring.png, id=149, 194.7275pt x 182.6825pt>
 File: ../images/GeneralScreenshots/Measuring.png Graphic file (type png)
 <use ../images/GeneralScreenshots/Measuring.png>
 Package pdftex.def Info: ../images/GeneralScreenshots/Measuring.png  used on in
-put line 143.
+put line 147.
 (pdftex.def)             Requested size: 117.43875pt x 110.1734pt.
 
 Package wrapfig Warning: Collision between wrapping environments on input line 
-151.
+155.
 
-<../images/WindowsScreenshots/Initials.png, id=149, 424.58624pt x 188.20313pt>
+<../images/WindowsScreenshots/Initials.png, id=150, 424.58624pt x 188.20313pt>
 File: ../images/WindowsScreenshots/Initials.png Graphic file (type png)
 <use ../images/WindowsScreenshots/Initials.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/Initials.png  used on inp
-ut line 153.
+ut line 157.
 (pdftex.def)             Requested size: 164.41711pt x 72.87912pt.
 
-Package wrapfig Warning: Stationary wrapfigure forced to float on input line 15
-7.
+Package wrapfig Warning: Stationary wrapfigure forced to float on input line 16
+1.
 
 [7 <../images/GeneralScreenshots/Measuring.png> <../images/WindowsScreenshots/I
 nitials.png>]
-<../images/WindowsScreenshots/ZoomBlocky.png, id=159, 429.10312pt x 412.54124pt
+<../images/WindowsScreenshots/ZoomBlocky.png, id=160, 429.10312pt x 412.54124pt
 >
 File: ../images/WindowsScreenshots/ZoomBlocky.png Graphic file (type png)
 <use ../images/WindowsScreenshots/ZoomBlocky.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/ZoomBlocky.png  used on i
-nput line 167.
+nput line 171.
 (pdftex.def)             Requested size: 117.43875pt x 112.90468pt.
-<../images/WindowsScreenshots/ZoomSmoothed.png, id=160, 429.10312pt x 412.54124
+<../images/WindowsScreenshots/ZoomSmoothed.png, id=161, 429.10312pt x 412.54124
 pt>
 File: ../images/WindowsScreenshots/ZoomSmoothed.png Graphic file (type png)
 <use ../images/WindowsScreenshots/ZoomSmoothed.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/ZoomSmoothed.png  used on
- input line 167.
+ input line 171.
 (pdftex.def)             Requested size: 117.43875pt x 112.90468pt.
 [8 <../images/WindowsScreenshots/ZoomBlocky.png> <../images/WindowsScreenshots/
 ZoomSmoothed.png>]
 <EchotasticManualMarkdown_files/c9b0dc1226dce663b457b963bcf234c11afdebab.png, i
-d=168, 877.77937pt x 46.67438pt>
+d=169, 877.77937pt x 46.67438pt>
 File: EchotasticManualMarkdown_files/c9b0dc1226dce663b457b963bcf234c11afdebab.p
 ng Graphic file (type png)
 <use EchotasticManualMarkdown_files/c9b0dc1226dce663b457b963bcf234c11afdebab.pn
 g>
 Package pdftex.def Info: EchotasticManualMarkdown_files/c9b0dc1226dce663b457b96
-3bcf234c11afdebab.png  used on input line 200.
+3bcf234c11afdebab.png  used on input line 204.
 (pdftex.def)             Requested size: 877.77724pt x 46.67424pt.
-<../images/WindowsScreenshots/FileMenu.png, id=169, 292.09125pt x 346.29375pt>
+<../images/WindowsScreenshots/FileMenu.png, id=170, 292.09125pt x 346.29375pt>
 File: ../images/WindowsScreenshots/FileMenu.png Graphic file (type png)
 <use ../images/WindowsScreenshots/FileMenu.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/FileMenu.png  used on inp
-ut line 208.
+ut line 212.
 (pdftex.def)             Requested size: 70.46037pt x 83.53491pt.
-<../images/WindowsScreenshots/DocumentNotSaved.png, id=170, 412.54124pt x 239.3
+<../images/WindowsScreenshots/DocumentNotSaved.png, id=171, 412.54124pt x 239.3
 9438pt>
 File: ../images/WindowsScreenshots/DocumentNotSaved.png Graphic file (type png)
 
 <use ../images/WindowsScreenshots/DocumentNotSaved.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/DocumentNotSaved.png  use
-d on input line 215.
+d on input line 219.
 (pdftex.def)             Requested size: 164.41711pt x 95.40903pt.
-<../images/WindowsScreenshots/ExportSubset.png, id=171, 445.665pt x 299.61937pt
+<../images/WindowsScreenshots/ExportSubset.png, id=172, 445.665pt x 299.61937pt
 >
 File: ../images/WindowsScreenshots/ExportSubset.png Graphic file (type png)
 <use ../images/WindowsScreenshots/ExportSubset.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/ExportSubset.png  used on
- input line 226.
+ input line 230.
 (pdftex.def)             Requested size: 93.94957pt x 63.15965pt.
-<../images/WindowsScreenshots/ExportSampleData.png, id=172, 445.665pt x 299.619
+<../images/WindowsScreenshots/ExportSampleData.png, id=173, 445.665pt x 299.619
 37pt>
 File: ../images/WindowsScreenshots/ExportSampleData.png Graphic file (type png)
 
 <use ../images/WindowsScreenshots/ExportSampleData.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/ExportSampleData.png  use
-d on input line 237.
+d on input line 241.
 (pdftex.def)             Requested size: 93.94957pt x 63.15965pt.
 [9 <./EchotasticManualMarkdown_files/c9b0dc1226dce663b457b963bcf234c11afdebab.p
 ng> <../images/WindowsScreenshots/FileMenu.png> <../images/WindowsScreenshots/D
 ocumentNotSaved.png> <../images/WindowsScreenshots/ExportSubset.png>]
-<../images/WindowsScreenshots/ViewMenu.png, id=184, 320.69812pt x 424.58624pt>
+<../images/WindowsScreenshots/ViewMenu.png, id=185, 320.69812pt x 424.58624pt>
 File: ../images/WindowsScreenshots/ViewMenu.png Graphic file (type png)
 <use ../images/WindowsScreenshots/ViewMenu.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/ViewMenu.png  used on inp
-ut line 254.
+ut line 258.
 (pdftex.def)             Requested size: 70.46037pt x 93.27968pt.
-<../images/WindowsScreenshots/EchogramMenu.png, id=185, 316.18124pt x 313.17pt>
+<../images/WindowsScreenshots/EchogramMenu.png, id=186, 316.18124pt x 313.17pt>
 
 File: ../images/WindowsScreenshots/EchogramMenu.png Graphic file (type png)
 <use ../images/WindowsScreenshots/EchogramMenu.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/EchogramMenu.png  used on
- input line 263.
+ input line 267.
 (pdftex.def)             Requested size: 61.07043pt x 60.48729pt.
-<../images/GeneralScreenshots/DisplayTraces.png, id=186, 129.48375pt x 76.285pt
+<../images/GeneralScreenshots/DisplayTraces.png, id=187, 129.48375pt x 76.285pt
 >
 File: ../images/GeneralScreenshots/DisplayTraces.png Graphic file (type png)
 <use ../images/GeneralScreenshots/DisplayTraces.png>
 Package pdftex.def Info: ../images/GeneralScreenshots/DisplayTraces.png  used o
-n input line 272.
+n input line 276.
 (pdftex.def)             Requested size: 117.43875pt x 69.1913pt.
 [10 <../images/WindowsScreenshots/ExportSampleData.png> <../images/WindowsScree
 nshots/ViewMenu.png> <../images/WindowsScreenshots/EchogramMenu.png> <../images
 /GeneralScreenshots/DisplayTraces.png>]
-<../images/WindowsScreenshots/VideoMenu.png, id=197, 287.57437pt x 219.82124pt>
+<../images/WindowsScreenshots/VideoMenu.png, id=198, 287.57437pt x 219.82124pt>
 
 File: ../images/WindowsScreenshots/VideoMenu.png Graphic file (type png)
 <use ../images/WindowsScreenshots/VideoMenu.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/VideoMenu.png  used on in
-put line 285.
+put line 289.
 (pdftex.def)             Requested size: 70.46037pt x 53.85834pt.
 
 Package wrapfig Warning: Collision between wrapping environments on input line 
-294.
+298.
 
-<../images/WindowsScreenshots/ConfigurationMenu.png, id=198, 254.45062pt x 329.
+<../images/WindowsScreenshots/ConfigurationMenu.png, id=199, 254.45062pt x 329.
 73187pt>
 File: ../images/WindowsScreenshots/ConfigurationMenu.png Graphic file (type png
 )
 <use ../images/WindowsScreenshots/ConfigurationMenu.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/ConfigurationMenu.png  us
-ed on input line 296.
+ed on input line 300.
 (pdftex.def)             Requested size: 70.46037pt x 91.30797pt.
 
-Package wrapfig Warning: Stationary wrapfigure forced to float on input line 29
-9.
+Package wrapfig Warning: Stationary wrapfigure forced to float on input line 30
+3.
 
-<../images/WindowsScreenshots/NewSetting.png, id=199, 508.90125pt x 188.20313pt
+<../images/WindowsScreenshots/NewSetting.png, id=200, 508.90125pt x 188.20313pt
 >
 File: ../images/WindowsScreenshots/NewSetting.png Graphic file (type png)
 <use ../images/WindowsScreenshots/NewSetting.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/NewSetting.png  used on i
-nput line 305.
+nput line 309.
 (pdftex.def)             Requested size: 140.92793pt x 52.11641pt.
 [11 <../images/WindowsScreenshots/VideoMenu.png> <../images/WindowsScreenshots/
 ConfigurationMenu.png> <../images/WindowsScreenshots/NewSetting.png>] [12]
-<../images/WindowsScreenshots/GeneralSettings.png, id=212, 802.49812pt x 680.54
+<../images/WindowsScreenshots/GeneralSettings.png, id=213, 802.49812pt x 680.54
 25pt>
 File: ../images/WindowsScreenshots/GeneralSettings.png Graphic file (type png)
 <use ../images/WindowsScreenshots/GeneralSettings.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/GeneralSettings.png  used
- on input line 332.
+ on input line 336.
 (pdftex.def)             Requested size: 140.92793pt x 119.51208pt.
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 3
-45.
+49.
 (/usr/local/texlive/2022/texmf-dist/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-<../images/WindowsScreenshots/ColorsSettings.png, id=213, 802.49812pt x 680.542
+<../images/WindowsScreenshots/ColorsSettings.png, id=214, 802.49812pt x 680.542
 5pt>
 File: ../images/WindowsScreenshots/ColorsSettings.png Graphic file (type png)
 <use ../images/WindowsScreenshots/ColorsSettings.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/ColorsSettings.png  used 
-on input line 351.
+on input line 355.
 (pdftex.def)             Requested size: 140.92793pt x 119.51208pt.
 [13 <../images/WindowsScreenshots/GeneralSettings.png>]
-<../images/WindowsScreenshots/DIDSONSpecificSettings.png, id=222, 802.49812pt x
+<../images/WindowsScreenshots/DIDSONSpecificSettings.png, id=223, 802.49812pt x
  680.5425pt>
 File: ../images/WindowsScreenshots/DIDSONSpecificSettings.png Graphic file (typ
 e png)
 <use ../images/WindowsScreenshots/DIDSONSpecificSettings.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/DIDSONSpecificSettings.pn
-g  used on input line 364.
+g  used on input line 368.
 (pdftex.def)             Requested size: 140.92793pt x 119.51208pt.
-<../images/WindowsScreenshots/SideScanSettings.png, id=223, 802.49812pt x 680.5
+<../images/WindowsScreenshots/SideScanSettings.png, id=224, 802.49812pt x 680.5
 425pt>
 File: ../images/WindowsScreenshots/SideScanSettings.png Graphic file (type png)
 
 <use ../images/WindowsScreenshots/SideScanSettings.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/SideScanSettings.png  use
-d on input line 377.
+d on input line 381.
 (pdftex.def)             Requested size: 140.92793pt x 119.51208pt.
 [14 <../images/WindowsScreenshots/ColorsSettings.png> <../images/WindowsScreens
 hots/DIDSONSpecificSettings.png>]
-<../images/WindowsScreenshots/AutomationSettings.png, id=232, 802.49812pt x 680
+<../images/WindowsScreenshots/AutomationSettings.png, id=233, 802.49812pt x 680
 .5425pt>
 File: ../images/WindowsScreenshots/AutomationSettings.png Graphic file (type pn
 g)
 <use ../images/WindowsScreenshots/AutomationSettings.png>
 Package pdftex.def Info: ../images/WindowsScreenshots/AutomationSettings.png  u
-sed on input line 390.
+sed on input line 394.
 (pdftex.def)             Requested size: 140.92793pt x 119.51208pt.
 [15 <../images/WindowsScreenshots/SideScanSettings.png> <../images/WindowsScree
 nshots/AutomationSettings.png>] [16]
-Underfull \hbox (badness 10000) in paragraph at lines 413--414
+Underfull \hbox (badness 10000) in paragraph at lines 417--418
 
  []
 
-<../images/GeneralScreenshots/WashedOut.png, id=256, 258.9675pt x 162.6075pt>
+<../images/GeneralScreenshots/WashedOut.png, id=257, 258.9675pt x 162.6075pt>
 File: ../images/GeneralScreenshots/WashedOut.png Graphic file (type png)
 <use ../images/GeneralScreenshots/WashedOut.png>
 Package pdftex.def Info: ../images/GeneralScreenshots/WashedOut.png  used on in
-put line 417.
+put line 421.
 (pdftex.def)             Requested size: 187.89914pt x 117.9879pt.
-<../images/GeneralScreenshots/LowerThresholdRaised.png, id=257, 264.99pt x 164.
+<../images/GeneralScreenshots/LowerThresholdRaised.png, id=258, 264.99pt x 164.
 615pt>
 File: ../images/GeneralScreenshots/LowerThresholdRaised.png Graphic file (type 
 png)
 <use ../images/GeneralScreenshots/LowerThresholdRaised.png>
 Package pdftex.def Info: ../images/GeneralScreenshots/LowerThresholdRaised.png 
- used on input line 425.
+ used on input line 429.
 (pdftex.def)             Requested size: 187.89914pt x 116.72675pt.
-<../images/GeneralScreenshots/UpperThresholdLowered.png, id=258, 260.975pt x 16
+<../images/GeneralScreenshots/UpperThresholdLowered.png, id=259, 260.975pt x 16
 1.60374pt>
 File: ../images/GeneralScreenshots/UpperThresholdLowered.png Graphic file (type
  png)
 <use ../images/GeneralScreenshots/UpperThresholdLowered.png>
 Package pdftex.def Info: ../images/GeneralScreenshots/UpperThresholdLowered.png
-  used on input line 433.
+  used on input line 437.
 (pdftex.def)             Requested size: 187.89914pt x 116.3546pt.
 [17 <../images/GeneralScreenshots/WashedOut.png> <../images/GeneralScreenshots/
 LowerThresholdRaised.png> <../images/GeneralScreenshots/UpperThresholdLowered.p
 ng>]
-<../images/GeneralScreenshots/ARISSaturated.png, id=269, 576.1525pt x 618.31pt>
+<../images/GeneralScreenshots/ARISSaturated.png, id=270, 576.1525pt x 618.31pt>
 
 File: ../images/GeneralScreenshots/ARISSaturated.png Graphic file (type png)
 <use ../images/GeneralScreenshots/ARISSaturated.png>
 Package pdftex.def Info: ../images/GeneralScreenshots/ARISSaturated.png  used o
-n input line 446.
+n input line 450.
 (pdftex.def)             Requested size: 187.89914pt x 201.64653pt.
-<../images/GeneralScreenshots/12BeamMax.png, id=270, 462.72874pt x 206.7725pt>
+<../images/GeneralScreenshots/12BeamMax.png, id=271, 462.72874pt x 206.7725pt>
 File: ../images/GeneralScreenshots/12BeamMax.png Graphic file (type png)
 <use ../images/GeneralScreenshots/12BeamMax.png>
 Package pdftex.def Info: ../images/GeneralScreenshots/12BeamMax.png  used on in
-put line 459.
+put line 463.
 (pdftex.def)             Requested size: 187.89914pt x 83.96326pt.
 [18 <../images/GeneralScreenshots/ARISSaturated.png> <../images/GeneralScreensh
 ots/12BeamMax.png>] [19] [20] [21] [22] [23] [24] [25] (./EchotasticManualMarkd
 own.aux) ) 
 Here is how much of TeX's memory you used:
- 14387 strings out of 478268
- 236960 string characters out of 5846346
- 560139 words of memory out of 5000000
- 32044 multiletter control sequences out of 15000+600000
+ 14388 strings out of 478268
+ 236968 string characters out of 5846346
+ 560143 words of memory out of 5000000
+ 32045 multiletter control sequences out of 15000+600000
  536430 words of font info for 158 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  74i,8n,77p,2219b,371s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -870,10 +870,10 @@ lm/lmr17.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr6.pfb
 2/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2022/texmf-di
 st/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2022/texmf-dist/fonts/t
 ype1/public/lm/lmsy7.pfb>
-Output written on EchotasticManualMarkdown.pdf (25 pages, 5416813 bytes).
+Output written on EchotasticManualMarkdown.pdf (25 pages, 5416777 bytes).
 PDF statistics:
- 571 PDF objects out of 1000 (max. 8388607)
- 452 compressed objects within 5 object streams
+ 572 PDF objects out of 1000 (max. 8388607)
+ 453 compressed objects within 5 object streams
  106 named destinations out of 1000 (max. 500000)
  37413 words of extra memory for PDF output out of 42996 (max. 10000000)
 

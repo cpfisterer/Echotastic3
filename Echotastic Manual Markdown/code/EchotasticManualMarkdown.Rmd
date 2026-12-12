@@ -46,7 +46,7 @@ Fairbanks, AK 99701\
 [carl.pfisterer\@alaska.gov](mailto:carl.pfisterer@alaska.gov){.email}\
 
 **License Information**\
-Echotastic `r paste(echotasticVersion)` was developed using the Qt frameworks (<https://qt.io/>) under the LGPL 2.1 license. Echotastic `r paste(echotasticVersion)` is released under the LGPL 2.1 license and the source code to can be obtained at download link here. Any changes to the code are subject to the terms and conditions of the LGPL 2.1, which can be found at: <http://www.gnu.org/licenses/lgpl-2.1.html>. \newpage
+Echotastic 3.0 was developed using Qt (https://qt.io/) and is released under the GNU Lesser General Public License v2.1 (LGPL-2.1).  The source code is available at https://github.com/cpfisterer/Echotastic3.  Any modifications or distribution of the code are subject to the terms of LGPL-2.1 (see the LICENSE file or https://www.gnu.org/licenses/lgpl-2.1.html). \newpage
 
 ```{=latex}
 \setcounter{tocdepth}{4}

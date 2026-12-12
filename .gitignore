@@ -29,3 +29,4 @@ Thumbs.db
 # HTI associated files
 htidata*
 internal_sonar.pri
+.Rproj.user

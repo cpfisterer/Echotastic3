@@ -20,8 +20,6 @@
 #include <QGuiApplication>
 #include <QScreen>
 #include "sonardata.h"
-#include "simraddata.h"
-#include "htidata.h"
 #include "didsondata.h"
 #include "imageprocessing.h"
 #include "marklist.h"

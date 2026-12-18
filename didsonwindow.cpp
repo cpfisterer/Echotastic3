@@ -138,7 +138,7 @@ void DIDSONWindow::keyPressEvent(QKeyEvent *event){
             m_ui->video->toggleAverageFrames();
         }
     break; default:
-        QWidget::keyReleaseEvent(event);
+        QWidget::keyPressEvent(event);
     }
 
 }
@@ -171,6 +171,10 @@ void DIDSONWindow::setColorMap(Color *map){
 }
 
 void DIDSONWindow::setData(DIDSONData *data){
+    if(playing){
+        timer->stop();
+        playing = false;
+    }
     m_ui->video->setData(data);
     if(data){
         m_ui->frameRate->setValue(int(data->getPingRate()));

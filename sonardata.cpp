@@ -211,6 +211,7 @@ void SonarData::exportPings(int start,int end,char *saveName){
         fprintf(file,"\n");
     }
     fprintf(file,"\n");
+    fclose(file);
 }
 
 

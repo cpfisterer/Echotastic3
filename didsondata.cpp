@@ -23,9 +23,8 @@ DIDSONData::DIDSONData():SonarData()
 
 DIDSONData::~DIDSONData(){
     if(frame){
-        delete frame;
+        delete [] frame;
     }
-    //qDebug() << "Didson Data deallocated";
 }
 
 void DIDSONData::clearData(){
@@ -33,7 +32,6 @@ void DIDSONData::clearData(){
         delete [] videoBackground;
         videoBackground = nullptr;
     }
-    //qDebug() << "DIDSONData Cleared";
     SonarData::clearData();
 }
 
@@ -239,6 +237,7 @@ void DIDSONData::readConfigurationV3(FILE *newFile){
     numberOfBeamsToAverage = int(fmin(numberOfBeamsToAverage,numberOfBeams));        //Ensure we don't average across more beams than present
     frame->setAvgBeams(numberOfBeamsToAverage);
     frame->setDecibelCorrection(didsonCorrection);
+    frame->setLargeLens(bigLens);
 }
 
 void DIDSONData::readConfigurationV4(FILE *newFile){

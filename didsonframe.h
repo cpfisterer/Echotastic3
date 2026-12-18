@@ -25,7 +25,7 @@ protected:
     float *frame;
     int numberOfBeams,gain,threshold,intensity,serialNumber,resolution,version,firstFrame;
     int fileHeaderLength,frameLength,frameHeaderLength,currentFrameNumber,avgBeams;
-    int year,month,day,hour,minute,second;
+    int year,month,day,hour,minute,second,largeLens;
     float windowStart,windowLength,alpha,*tvgValues,tvg;
     float decibelCorrection;
     float pan,tilt,roll,focus,power,temperature,humidity;
@@ -63,6 +63,7 @@ public:
     void setAvgBeams(int value);
     void setDecibelCorrection(float value);
     void setFirstFrame();
+    void setLargeLens(int value);
     void setTVG(float value);
     void setAlpha(float value);
     void correctTVG(float *data);

@@ -8,6 +8,7 @@ DIDSONFrame::DIDSONFrame(FILE *newFile,int numBeams,int res, int ver){
     file = newFile;
     numberOfBeams = numBeams;
     numberOfSamples = 512;
+    largeLens = 0;
     frame = new float[static_cast<std::size_t>(numberOfSamples*numberOfBeams)];
     resolution = res;
     alpha = 0.0;
@@ -208,12 +209,19 @@ float * DIDSONFrame::maximumBeam(){
 }
 
 float* DIDSONFrame::angles(){
-    float max =-500,value=0,phi;
+    float max = -500,value = 0,phi = 0.6; //phi is the degrees per beam, defaults to nominal width for 48 beams without telephoto lens
     int beamNumber=0;
     float* angles = new float[static_cast<std::size_t>(numberOfSamples)];
 
-    if(numberOfBeams<96) phi = 0.6f;       // phi is the degrees per beam
-    else phi = 0.3f;
+    if(numberOfBeams==96){
+        phi = phi/float(2.0);
+    }
+    else if(numberOfBeams==128){
+        phi = phi/float(2.6667);
+    }
+    if(largeLens==1){
+        phi = phi/float(2.0);
+    }
 
     for(int i=0;i<numberOfSamples;i++){
         max=-500;
@@ -304,6 +312,10 @@ void DIDSONFrame::setDecibelCorrection(float value){
 
 void DIDSONFrame::setFirstFrame(){
     firstFrame = currentFrameNumber;
+}
+
+void DIDSONFrame::setLargeLens(int value){
+    largeLens = value;
 }
 
 void DIDSONFrame::setTVG(float value){

@@ -6,9 +6,13 @@
 Setting::Setting()
 {
     int i;
+    bool ok = false;
 
     //Obtain a setting description from the user when creating new setting
-    QString strata=QInputDialog::getText(nullptr,QObject::tr("Enter Setting Description"),QObject::tr("Enter Description for New Setting (25 characters maximum)"),QLineEdit::Normal,QObject::tr("Strata"),nullptr);
+    QString strata=QInputDialog::getText(nullptr,QObject::tr("Enter Setting Description"),QObject::tr("Enter Description for New Setting (25 characters maximum)"),QLineEdit::Normal,QObject::tr("Strata"),&ok);
+    if(!ok || strata.trimmed().isEmpty()){
+        strata = QString("Default Strata");
+    }
     for(i = 0; i<(strata.size()<25 ? strata.size():25); i++){
         name[i] = strata.toLocal8Bit().at(i);
     }
@@ -67,6 +71,7 @@ Setting::Setting()
     userDefinedColor = false;
     displayLengths = false;
     reverseAngle = false;
+    useABTracker = true;
 }
 
 Setting::Setting(FILE *file){

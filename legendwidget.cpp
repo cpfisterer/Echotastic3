@@ -58,6 +58,7 @@ void LegendWidget::paintEvent(__attribute__((unused)) QPaintEvent *event){
         painter->fillRect(r,qRgb(0,0,0));
     }
     delete painter;
+    delete image;
 }
 
 //---------------------------------------------------------------

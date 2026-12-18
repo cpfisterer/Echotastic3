@@ -4,11 +4,12 @@ BiosonicsData::BiosonicsData() {
     strcpy(manufacturer,"BioSonics");
     tz = 0;
     dst = 0;
+    channels = nullptr;
 }
 
 BiosonicsData::~BiosonicsData(){
     if(channels){
-        delete channels;
+        delete [] channels;
     }
 }
 
@@ -36,7 +37,7 @@ void BiosonicsData::emitConfiguration(){
     emit appendText(tr("Gr: %1 dB").arg(Gr));
     emit appendText(tr("SL: %1 db re 1uPa @ 1m").arg(SL));
     emit appendText(tr("Alpha: %1 dB/m").arg(alpha));
-    emit appendText(tr("Number of Pings: ").arg(numberOfPings));
+    emit appendText(tr("Number of Pings: %1").arg(numberOfPings));
     emit appendText(tr("Samples per Meter: %1").arg(samplesPerMeter));
     emit appendText(tr("Minimum Range: %1 m").arg(minRange));
     emit appendText(tr("Maximum Range: %1 m").arg(maxRange));
@@ -51,14 +52,17 @@ PingList* BiosonicsData::indexFile(FILE *newFile){
     PingList *list = new PingList;
     Ping* p;
     int numPings = 0;
-    long int startOffset=0;
+    long int startOffset = 0,fileLength = 0, pos = 0;
     TupleHeader tHeader;
 
     startOffset= ftell(newFile);
+    fseek(newFile,0,SEEK_END);
+    fileLength = ftell(newFile);
     fseek(newFile,0,SEEK_SET);
+
     fread(&tHeader,sizeof(TupleHeader),1,newFile);
 
-    while(tHeader.type != 0xFFFE){
+    while(tHeader.type != 0xFFFE && pos >= 0 && pos < fileLength){
         if(tHeader.type == 0x001D || tHeader.type == 0x001C || tHeader.type == 0x0015){
             unsigned short channel;
             fread(&channel,sizeof(unsigned short),1,newFile);
@@ -72,6 +76,7 @@ PingList* BiosonicsData::indexFile(FILE *newFile){
             }
             fseek(newFile,-2,SEEK_CUR); //Move back 2 bytes to account for reading the channel value
         }
+        pos = ftell(newFile);
         fseek(newFile,tHeader.dsize+2,SEEK_CUR);
         fread(&tHeader,sizeof(TupleHeader),1,newFile);
     }
@@ -175,7 +180,7 @@ void BiosonicsData::readSingleBeam(FILE *newFile, ushort ns, int pingNumber){
         double range = double(float(i)/samplesPerMeter);
         double ts = countsToTS(decoded,channels[0].rxee.sl,channels[0].rxee.rs,short(Gr)*10,range,double(alpha),channels[0].corr);
         if(ts < -600){
-            ts = -599;
+            ts = -200;
         }
         amplitude[pingNumber*numberOfSamples+i] = ushort(-300*ts);
         horizontal[pingNumber*numberOfSamples+i] = 0;
@@ -199,7 +204,7 @@ void BiosonicsData::readDualSplitBeam(FILE *newFile, ushort ns, int pingNumber, 
         double range = double(float(i)/samplesPerMeter);
         double ts = countsToTS(amp,channels[0].rxee.sl,channels[0].rxee.rs,short(Gr)*10,range,double(alpha),channels[0].corr);
         if(ts < -600){
-            ts = -599;
+            ts = -200;
         }
         amplitude[pingNumber*numberOfSamples+i] = ushort(-300*ts);
         if(splitbeam){
@@ -359,7 +364,7 @@ double BiosonicsData::countsToTS(uint x, ushort sl, short rs, short tpow, double
         return -10000; // some large negative value, eg, -1000
     }
 
-    return 20*log10((double)x)-(sl+rs+tpow)/10+corr/100.0;       //Note, this removes the 40logR and 2alphaR because this is added back in seperately.
+    return 20*log10((double)x)-(sl+rs+tpow)/10.0+corr/100.0;       //Note, this removes the 40logR and 2alphaR because this is added back in seperately.
     //return 20*log10((double)x)-(sl+rs+tpow)/10+40*log10(r)+2*a*r+corr/100.0;
 }
 

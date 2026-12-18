@@ -103,8 +103,8 @@ DEFINES += COMPILE_DATE=\\\"12/11/2026\\\" \
 
 macx{
     ICON = EchotasticIcon.icns
-    QMAKE_MAC_SDK = /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk
-    QMAKE_MACOSX_DEPLOYMENT_TARGET = 27.2
+    QMAKE_MAC_SDK = /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk
+    QMAKE_MACOSX_DEPLOYMENT_TARGET = 27.3
     QMAKE_CXXFLAGS += -include arm_acle.h
 }
 win32-g++{

@@ -109,7 +109,7 @@ void TraceDetector::detectEchoes(unsigned char* image,float *angles,int columns,
     int i,j,start=0,end=0;
 
     progress->setLabelText(QString("Converting Digital Samples To Echoes"));
-    progress->setMaximum(columns);
+    progress->setMaximum(rows);
     for(i = 0; i < rows; i++){
         progress->setValue(i);
         std::vector<Echo*> *newEchoes = new std::vector<Echo*>;

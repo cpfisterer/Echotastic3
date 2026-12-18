@@ -19,17 +19,17 @@ typedef float pixelvalue;
 #define PIX_SWAP(a,b) {pixelvalue temp=(a);(a)=(b);(b)=temp;}
 
 inline
-        int bracket(int a,int b,int c){
-    return (((a)<(b)) ? 0:((a)>(c)) ? (c):(a));
+    int bracket(int a,int b,int c){
+    return (a<b) ? b : (a>c) ? c : a;//(((a)<(b)) ? 0:((a)>(c)) ? (c):(a));
 }
 
 inline
-        int min(int x,int y){
+    int min(int x,int y){
     return (x>y) ? y:x;
 }
 
 inline
-        int max(int x,int y){
+    int max(int x,int y){
     return (x>y) ? x:y;
 }
 

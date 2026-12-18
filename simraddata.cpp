@@ -117,7 +117,7 @@ void SimradData::readEK80Configuration(FILE *filename,int length){
     char* configXML = new char[static_cast<std::size_t>(length)];
 
     readBuffer(filename,configXML,length);
-    parseConfigXML(configXML);
+    parseConfigXML(QString::fromUtf8(configXML,length));
 
     delete[] configXML;
 }
@@ -126,7 +126,7 @@ void SimradData::readEK80InitialParameters(FILE *filename,int length){
     char* configXML = new char[static_cast<std::size_t>(length)];
 
     readBuffer(filename,configXML,length);
-    parseInitialXML(configXML);
+    parseInitialXML(QString::fromUtf8(configXML,length));
 
     delete[] configXML;
 }
@@ -317,8 +317,9 @@ void SimradData::readData(FILE* filename){
             tempFloat = float(SonarData::fromLittleEndian(amplitudes[j])*0.011758984);					//Conversion to dB
             tempFloat=float(fmin(0,fmax(tempFloat,-200)));					//Threshold between 0 and -200dB
             amplitude[i*numberOfSamples+j] = ushort(-300*tempFloat);          //Scale to fit an unsigned short
-            horizontal[i*numberOfSamples+j] = short(1000*(float(180/128*SonarData::fromLittleEndian(angles[j*2]))/xAngleSensitivity));//+128;
-            vertical[i*numberOfSamples+j] = short(1000*(float(180/128*SonarData::fromLittleEndian(angles[j*2+1]))/yAngleSensitivity));//+128;
+            constexpr float degreesPerStep = 180.0f / 128.0f;
+            horizontal[i*numberOfSamples+j] = short(1000 * degreesPerStep * float(angles[j*2]) / xAngleSensitivity);
+            vertical[i*numberOfSamples+j] = short(1000 * degreesPerStep * float(angles[j*2+1]) / yAngleSensitivity);
             counter++;
         }
         tempInt=readInt(filename);

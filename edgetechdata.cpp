@@ -40,7 +40,7 @@ PingList* EdgeTechData::indexFile(FILE* filename){
             header = this->readSonarDataHeader(filename);
             if((type.subsystemNumber == 21 && readHighFrequency) || (type.subsystemNumber == 20 && readLowFrequency)){
                 if(numberOfPings == 0){
-                    startTime.setMSecsSinceEpoch(uint(header.pingTime));
+                    startTime.setSecsSinceEpoch(uint(header.pingTime));
                     sampleRate = float(1.0/(double(header.sampleInterval)/1000.0/1000.0/1000.0));
                     samplesPerMeter = float((2.0/double(c)*double(sampleRate))/double(sampleDivisor));
                     emit appendText(tr("Year:%1 Day:%2  %3:%4:%5").arg(header.year).arg(header.day).arg(header.hour).arg(header.minute).arg(header.second));
@@ -49,7 +49,7 @@ PingList* EdgeTechData::indexFile(FILE* filename){
                     emit appendText(tr("Gain Factor:%1").arg(header.gainFactor));
                     emit appendText(tr("Power Factor:%1").arg(header.powerFactor));
                     emit appendText(tr("Data Format:%1").arg(header.format));
-                    emit appendText(tr("Heading:%1  Pitch:%2  Roll:%3").arg(header.compassHeading/100).arg(180/32768 *header.pitch).arg(180/32768 *header.roll));
+                    emit appendText(tr("Heading:%1  Pitch:%2  Roll:%3").arg(header.compassHeading/100).arg(180.0/32768.0 *header.pitch).arg(180.0/32768.0 *header.roll));
                     emit appendText(tr("Temperature:%1").arg(header.temperature/10));
                     emit appendText(tr("X:%1 Y:%2 Units:%3").arg(header.x).arg(header.y).arg(header.coordinateUnits));
                     emit appendText(tr("Number of samples per channel:%1").arg(header.numberOfSamples));
@@ -66,7 +66,7 @@ PingList* EdgeTechData::indexFile(FILE* filename){
                 if(header.numberOfSamples>numberOfSamples){
                     numberOfSamples = header.numberOfSamples;
                 }
-                endTime.setMSecsSinceEpoch(uint(header.pingTime));
+                endTime.setSecsSinceEpoch(uint(header.pingTime));
             }
             fseek(filename,header.numberOfSamples*sizeof(short),SEEK_CUR);
         }
@@ -82,7 +82,7 @@ PingList* EdgeTechData::indexFile(FILE* filename){
     fseek(filename,startOffset,SEEK_SET);
     if(numberOfPings > 0){
         numberOfSamples = (numberOfSamples*2)/sampleDivisor;
-        pingRate = float(uint(numberOfPings)/(endTime.toMSecsSinceEpoch()-startTime.toMSecsSinceEpoch()));
+        pingRate = float(uint(numberOfPings))/float(endTime.toMSecsSinceEpoch()-startTime.toMSecsSinceEpoch());
         maxRange = rangeOffset+float(numberOfSamples)/samplesPerMeter/2;
         minRange = rangeOffset-float(1*numberOfSamples)/samplesPerMeter/2;
         emit appendText(tr("Number of pings: %1").arg(numberOfPings));

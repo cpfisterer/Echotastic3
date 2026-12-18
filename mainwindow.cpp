@@ -164,7 +164,9 @@ void MainWindow::applySettings(){
 //  vector of traces.  Passes array of image processing filters.
 //---------------------------------------------------------------
 void MainWindow::autoMark(){
-    viewer->autoMark();
+    if(sonarData){
+        viewer->autoMark();
+    }
 }
 
 //---------------------------------------------------------------
@@ -280,9 +282,11 @@ void MainWindow::changeSettings(){
     if(status == 1){
         Setting *setting = getCurrentSetting()->getSetting();
 
-        if((setting->sonarEqnAdjustment!=settingsDialog->getDidsonCorrection() || setting->numberOfCenterBeams!=settingsDialog->getNumberOfCenterBeams() ||
-                setting->useMaximum!=settingsDialog->getUseMaximumBeam()) && (QString("SMC/DIDSON").compare(sonarData->getManufacturer())==0 || QString("SMC/ARIS").compare(sonarData->getManufacturer())==0)){
-            didsonChanged=true;
+        if(sonarData){
+            if((setting->sonarEqnAdjustment!=settingsDialog->getDidsonCorrection() || setting->numberOfCenterBeams!=settingsDialog->getNumberOfCenterBeams() ||
+                 setting->useMaximum!=settingsDialog->getUseMaximumBeam()) && (QString("SMC/DIDSON").compare(sonarData->getManufacturer())==0 || QString("SMC/ARIS").compare(sonarData->getManufacturer())==0)){
+                didsonChanged=true;
+            }
         }
         setting->angleBackgroundRed=settingsDialog->getBackgroundColor().red();
         setting->angleBackgroundGreen = settingsDialog->getBackgroundColor().green();
@@ -386,22 +390,7 @@ void MainWindow::changeVideoUpperThreshold(int value){
 //  the application, or to discard any potential changes.
 //---------------------------------------------------------------
 void MainWindow::closeEvent(QCloseEvent *event){
-    int result;
-
-    if(sonarData){
-        result = this->promptSave();
-        switch(result){
-        case QMessageBox::Save:
-            this->save();
-            break;
-        case QMessageBox::Cancel:
-            event->ignore();
-            return;
-        default:
-            return;
-        }
-    }
-    exit(0);
+    this->quit();
 }
 
 //---------------------------------------------------------------
@@ -445,31 +434,76 @@ bool MainWindow::eventFilter(QObject *obj, QEvent *event){
             }
             return false;   //Returns false to allow controls in other windows such as dialog or video to process backspace
         case Qt::Key_Delete:
+            // Do not intercept Space if a modal dialog or popup menu is active
+            if (QApplication::activeModalWidget() != nullptr ||
+                QApplication::activePopupWidget() != nullptr) {
+                return false;
+            }
             viewer->deleteMarks();
             return true;
         case Qt::Key_Space:
-            if(!strcmp(sonarData->getManufacturer(),"SMC/DIDSON") || !strcmp(sonarData->getManufacturer(),"SMC/ARIS")){
-                didsonWindow->keyPressEvent(keyEvent);
+            // Do not intercept Space if a modal dialog or popup menu is active
+            if (QApplication::activeModalWidget() != nullptr ||
+                QApplication::activePopupWidget() != nullptr) {
+                return false;
+            }
+            if(sonarData){
+                // Do not intercept Space if a modal dialog or popup menu is active
+                if (QApplication::activeModalWidget() != nullptr ||
+                    QApplication::activePopupWidget() != nullptr) {
+                    return false;
+                }
+                if(!strcmp(sonarData->getManufacturer(),"SMC/DIDSON") || !strcmp(sonarData->getManufacturer(),"SMC/ARIS")){
+                    didsonWindow->keyPressEvent(keyEvent);
+                }
             }
             return true;
         case Qt::Key_Up:
-            if(!strcmp(sonarData->getManufacturer(),"SMC/DIDSON") || !strcmp(sonarData->getManufacturer(),"SMC/ARIS")){
-                didsonWindow->keyPressEvent(keyEvent);
+            // Do not intercept Space if a modal dialog or popup menu is active
+            if (QApplication::activeModalWidget() != nullptr ||
+                QApplication::activePopupWidget() != nullptr) {
+                return false;
+            }
+            if(sonarData){
+                if(!strcmp(sonarData->getManufacturer(),"SMC/DIDSON") || !strcmp(sonarData->getManufacturer(),"SMC/ARIS")){
+                    didsonWindow->keyPressEvent(keyEvent);
+                }
             }
             return true;
         case Qt::Key_Down:
-            if(!strcmp(sonarData->getManufacturer(),"SMC/DIDSON") || !strcmp(sonarData->getManufacturer(),"SMC/ARIS")){
-                didsonWindow->keyPressEvent(keyEvent);
+            // Do not intercept Space if a modal dialog or popup menu is active
+            if (QApplication::activeModalWidget() != nullptr ||
+                QApplication::activePopupWidget() != nullptr) {
+                return false;
+            }
+            if(sonarData){
+                if(!strcmp(sonarData->getManufacturer(),"SMC/DIDSON") || !strcmp(sonarData->getManufacturer(),"SMC/ARIS")){
+                    didsonWindow->keyPressEvent(keyEvent);
+                }
             }
             return true;
         case Qt::Key_Right:
-            if(!strcmp(sonarData->getManufacturer(),"SMC/DIDSON") || !strcmp(sonarData->getManufacturer(),"SMC/ARIS")){
-                didsonWindow->keyPressEvent(keyEvent);
+            // Do not intercept Space if a modal dialog or popup menu is active
+            if (QApplication::activeModalWidget() != nullptr ||
+                QApplication::activePopupWidget() != nullptr) {
+                return false;
+            }
+            if(sonarData){
+                if(!strcmp(sonarData->getManufacturer(),"SMC/DIDSON") || !strcmp(sonarData->getManufacturer(),"SMC/ARIS")){
+                    didsonWindow->keyPressEvent(keyEvent);
+                }
             }
             return true;
         case Qt::Key_Left:
-            if(!strcmp(sonarData->getManufacturer(),"SMC/DIDSON") || !strcmp(sonarData->getManufacturer(),"SMC/ARIS")){
-                didsonWindow->keyPressEvent(keyEvent);
+            // Do not intercept Space if a modal dialog or popup menu is active
+            if (QApplication::activeModalWidget() != nullptr ||
+                QApplication::activePopupWidget() != nullptr) {
+                return false;
+            }
+            if(sonarData){
+                if(!strcmp(sonarData->getManufacturer(),"SMC/DIDSON") || !strcmp(sonarData->getManufacturer(),"SMC/ARIS")){
+                    didsonWindow->keyPressEvent(keyEvent);
+                }
             }
             return true;
         case Qt::Key_End:
@@ -511,22 +545,23 @@ void MainWindow::exportData(){
     QByteArray tempByteArray;
     char *name;
 
-    d->setInitialValues(1,1,sonarData->getNumberOfPings()-1);
-    d->exec();
-    if(d->result() == QDialog::Accepted){
-        start = d->getStart();
-        end = d->getEnd();
-        if(start > end){
-            int temp=start;
-            start = end;
-            end = temp;
+    if(sonarData){
+        d->setInitialValues(1,1,sonarData->getNumberOfPings()-1);
+        d->exec();
+        if(d->result() == QDialog::Accepted){
+            start = d->getStart();
+            end = d->getEnd();
+            if(start > end){
+                int temp=start;
+                start = end;
+                end = temp;
+            }
+            saveFile = QFileDialog::getSaveFileName(this,tr("Export Data"),currentDirectory,tr("Sonar Files (*.ddf *.jsf *.raw *.smp)"));
+            tempByteArray = saveFile.toLocal8Bit();
+            name = tempByteArray.data();
+            sonarData->exportData(start,end,name);
         }
-        saveFile = QFileDialog::getSaveFileName(this,tr("Export Data"),currentDirectory,tr("Sonar Files (*.ddf *.jsf *.raw *.smp)"));
-        tempByteArray = saveFile.toLocal8Bit();
-        name = tempByteArray.data();
-        sonarData->exportData(start,end,name);
     }
-
     delete d;
 }
 
@@ -558,22 +593,23 @@ void MainWindow::exportSamples(){
     QByteArray tempByteArray;
     char *name;
 
+    if(sonarData){
     d->setInitialValues(1,1,sonarData->getNumberOfPings()-1);
-    d->exec();
-    if(d->result() == QDialog::Accepted){
-        start = d->getStart();
-        end = d->getEnd();
-        if(start > end){
-            int temp=start;
-            start = end;
-            end = temp;
+        d->exec();
+        if(d->result() == QDialog::Accepted){
+            start = d->getStart();
+            end = d->getEnd();
+            if(start > end){
+                int temp=start;
+                start = end;
+                end = temp;
+            }
+            saveFile = QFileDialog::getSaveFileName(this,tr("Export Data"),currentDirectory,tr("Text Files (*.txt *.csv)"));
+            tempByteArray = saveFile.toLocal8Bit();
+            name = tempByteArray.data();
+            sonarData->exportPings(start,end,name);
         }
-        saveFile = QFileDialog::getSaveFileName(this,tr("Export Data"),currentDirectory,tr("Text Files (*.txt *.csv)"));
-        tempByteArray = saveFile.toLocal8Bit();
-        name = tempByteArray.data();
-        sonarData->exportPings(start,end,name);
     }
-
     delete d;
 }
 
@@ -842,7 +878,7 @@ void MainWindow::initializeUserColorMap(){
     for(i = 128; i < 256; i++){
         float div = float((i-128)/128.0);
         userMap[i].red = uchar(float(color1.red())+float(color2.red()-color1.red())*div);
-        userMap[i].green = uchar(float(color1.green()+(color2.green())-color1.green())*div);
+        userMap[i].green = uchar(float(color1.green())+(color2.green()-color1.green())*div);
         userMap[i].blue = uchar(float(color1.blue())+float(color2.blue()-color1.blue())*div);
     }
     userMap[0].red = uchar(settingsDialog->getBackground().red());
@@ -943,7 +979,7 @@ void MainWindow::loadMarks(){
     {
         mark = new Mark();
         if(version < float(2.0)) sscanf(buffer,"%i\t%i\t%f\t%f\t%f\t%f\t%f\t%f\t%f\t%f",&sample,&pingNumber,&t,&r,&a,&xa,&ya,&d,&l,&area);
-        else sscanf(buffer,"%i\t%i\t%f\t%f\t%f\t%f\t%f\t%f\t%f\t%f\t%s",&sample,&pingNumber,&t,&r,&a,&xa,&ya,&d,&l,&area,op);
+        else sscanf(buffer,"%i\t%i\t%f\t%f\t%f\t%f\t%f\t%f\t%f\t%f\t%3s",&sample,&pingNumber,&t,&r,&a,&xa,&ya,&d,&l,&area,op);
         mark->sample = sample;
         mark->pingNumber = pingNumber;
         mark->time = t;
@@ -1109,7 +1145,6 @@ void MainWindow::open(){
 void MainWindow::openFile(char *name,QString type){
     if(sonarData){
         viewer->setData(nullptr);
-        //marksDialog->setData(viewer->getMarkList());
         didsonWindow->setData(nullptr);
         sonarData->disconnect();
         delete sonarData;
@@ -1349,6 +1384,7 @@ void MainWindow::removeSetting(){
                 ui->menuSettings->removeAction(s);
                 settings.removeAt(i);
                 settings.at(0)->setChecked(true);
+                selectSetting(settings.at(0));
                 //Change settings
                 return;
             }
@@ -1467,15 +1503,17 @@ void MainWindow::scrollToSelection(QModelIndexList selection){
         QScrollBar *scrollBar;
         Mark *m = viewer->getMarkList()->get(selection.at(0).row());
         float position = float(m->pingNumber)*settingsDialog->getTimeScaler();// Puts the position at the top of the screen
-        float winHeight = float(ui->scrollArea->size().height());
-        position = position-winHeight/2;
+        float winHeight = 0;
+
         if(ui->actionRotate->isChecked()){
+            winHeight = float(ui->scrollArea->size().width());
             scrollBar = ui->scrollArea->horizontalScrollBar();
         }
         else{
+            winHeight = float(ui->scrollArea->size().height());
             scrollBar = ui->scrollArea->verticalScrollBar();
         }
-
+        position = position-winHeight/2;
         scrollBar->setSliderPosition(int(position));
     }
 }
@@ -1613,7 +1651,8 @@ void MainWindow::setRotate(){
             ui->horizontalRuler->setLocationScaler(settingsDialog->getRangeScaler());
             ui->horizontalRuler->setUnitLabel(tr("meters"));
             ui->horizontalRuler->setDisplayTime(false);
-            ui->verticalRuler->setValuePerPixel(((float(sonarData->getEndTime().toSecsSinceEpoch())-float(sonarData->getStartTime().toSecsSinceEpoch()))/60.0f)/float(sonarData->getNumberOfPings())*settingsDialog->getTimeScaler());
+            //ui->verticalRuler->setValuePerPixel(((float(sonarData->getEndTime().toSecsSinceEpoch())-float(sonarData->getStartTime().toSecsSinceEpoch()))/60.0f)/float(sonarData->getNumberOfPings()-1)*settingsDialog->getTimeScaler());
+            ui->verticalRuler->setValuePerPixel((float(sonarData->getStartTime().msecsTo(sonarData->getEndTime()))/60000.0f)/float(sonarData->getNumberOfPings()-1)/settingsDialog->getTimeScaler());
             ui->verticalRuler->setZeroValue(0);
             ui->verticalRuler->setLocationScaler(settingsDialog->getTimeScaler());
             ui->verticalRuler->setStartTime(sonarData->getStartTime());
@@ -1626,7 +1665,8 @@ void MainWindow::setRotate(){
             ui->verticalRuler->setLocationScaler(settingsDialog->getRangeScaler());
             ui->verticalRuler->setUnitLabel(tr("meters"));
             ui->verticalRuler->setDisplayTime(false);
-            ui->horizontalRuler->setValuePerPixel(((float(sonarData->getEndTime().toSecsSinceEpoch())-float(sonarData->getStartTime().toSecsSinceEpoch()))/float(60.0))/float(sonarData->getNumberOfPings())*settingsDialog->getTimeScaler());
+            //ui->horizontalRuler->setValuePerPixel(((float(sonarData->getEndTime().toSecsSinceEpoch())-float(sonarData->getStartTime().toSecsSinceEpoch()))/60.0f)/float(sonarData->getNumberOfPings()-1)*settingsDialog->getTimeScaler());
+            ui->horizontalRuler->setValuePerPixel((float(sonarData->getStartTime().msecsTo(sonarData->getEndTime()))/60000.0f)/float(sonarData->getNumberOfPings()-1)/settingsDialog->getTimeScaler());
             ui->horizontalRuler->setZeroValue(0);
             ui->horizontalRuler->setLocationScaler(settingsDialog->getTimeScaler());
             ui->horizontalRuler->setStartTime(sonarData->getStartTime());
@@ -1879,8 +1919,9 @@ void MainWindow::showOScope(){
 //  Set video window to visible if the data type is DIDSON.
 //---------------------------------------------------------------
 void MainWindow::showVideo(){
-    if(!strcmp(sonarData->getManufacturer(),"DIDSON") && sonarData){
+    if(dynamic_cast<DIDSONData*>(sonarData)){
         didsonWindow->show();
+        didsonWindow->raise();
     }
 }
 
@@ -1961,13 +2002,13 @@ void MainWindow::writeSettings(){
         for(i = 0; i < settings.count(); i++){
             settings.at(i)->getSetting()->writeSetting(file);       //Write individual strata settings
         }
+        fclose(file);
         successful = true;
     }
     else{
-        qDebug() << "Can't Open Configuration File";
-        successful = false;
+        QMessageBox::information( this, tr("Error saving settings"), tr("Error opening settings file, settings were not saved"), QMessageBox::Ok);
+        return;
     }
-    fclose(file);
     if(successful){
         if((file = fopen("Last Setting.txt","w"))){
             fputs(name,file);

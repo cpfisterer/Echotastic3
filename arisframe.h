@@ -9,7 +9,7 @@
 class ArisFrame: public DIDSONFrame{
 
     int previousNumberOfSamples,previousNumberOfBeams,pingMode,frequencyHiLo,pulseWidth,cyclePeriod;
-    int samplePeriod,sampleStartDelay,largeLens,systemType,appVersion,reorderedSamples,salinity;
+    int samplePeriod,sampleStartDelay,systemType,appVersion,reorderedSamples,salinity;
     float sampleRate,c,pressure;
 
 public:

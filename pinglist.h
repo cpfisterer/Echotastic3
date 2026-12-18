@@ -18,7 +18,7 @@
 //	Structure to hold base information of a ping in a file
 //----------------------------------------------------------
 struct Ping {
-    int fileLocation;				//Location in file of the start of the ping
+    long fileLocation;				//Location in file of the start of the ping
     int numberOfSamples;			//Number of samples in the ping
     int pingNumber;
     Ping* next;

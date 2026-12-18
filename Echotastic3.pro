@@ -98,8 +98,8 @@ exists(internal_sonar.pri) {
 
 RESOURCES += echotasticResources.qrc
 
-DEFINES += COMPILE_DATE=\\\"12/11/2026\\\" \
-    APP_VERSION=\\\"3.0.23\\\"
+DEFINES += COMPILE_DATE=\\\"12/17/2026\\\" \
+    APP_VERSION=\\\"3.0.24\\\"
 
 macx{
     ICON = EchotasticIcon.icns

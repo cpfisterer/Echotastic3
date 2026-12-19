@@ -1279,18 +1279,8 @@ void MainWindow::openFileAtIndex(int index){
     QString type;
     int result;
 
-    if(sonarData){
-        result = this->promptSave();
-        switch(result){
-        case QMessageBox::Save:
-            this->save();
-            break;
-        case QMessageBox::Cancel:
-            return;
-        default:
-            break;
-        }
-    }
+    if(!mayLeave()) return;
+
     if(index>=0 && index<fileList.count()){
         statusBar()->showMessage(tr("Opening file"));
         fileIndex = index;

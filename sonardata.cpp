@@ -181,7 +181,7 @@ void SonarData::exportPings(int start,int end,char *saveName){
     FILE *file;
 
     start = int(fmin(fmax(0,start),numberOfPings));
-    end = int(fmax(0,fmin(end,numberOfPings)));
+    end = int(fmax(0,fmin(end,(numberOfPings-1))));
     qDebug() << "Exporting Pings" << start << "to" << end << "  Total number of samples=" << numberOfSamples << "  Samples per meter=" << samplesPerMeter;
     if((file=fopen(saveName,"wb"))==nullptr){
         printf("Can't open %s\n",saveName);

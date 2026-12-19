@@ -70,7 +70,7 @@ PingList* BiosonicsData::indexFile(FILE *newFile){
                 p = new Ping;
                 p->numberOfSamples = numberOfSamples;
                 p->pingNumber = numPings;
-                p->fileLocation = int(ftell(newFile)-sizeof(channel)-sizeof(TupleHeader));
+                p->fileLocation = ftell(newFile)-sizeof(channel)-sizeof(TupleHeader);
                 list->add(p);
                 numPings++;
             }
@@ -101,7 +101,7 @@ void BiosonicsData::readConfiguration(FILE *newFile){
     channels = new ChannelDescriptorTuple[ulong(numChannels)];
     this->readChannels(newFile);
     c = fileHeader.sv*float(0.0025)+float(1400.0);
-    Gr = fileHeader.tpow*float(0.1);
+    Gr = float(fileHeader.tpow)*float(0.1);
     alpha = fileHeader.ab*float(0.0001);
     SL = float(channels[0].rxee.sl/10.0);
     G1 = float(channels[0].rxee.rs/10.0);
@@ -178,7 +178,7 @@ void BiosonicsData::readSingleBeam(FILE *newFile, ushort ns, int pingNumber){
     for(int i=0; i<channels[0].spp; i++){
         unsigned int decoded = decode412FloatingPoint(expanded[i]);
         double range = double(float(i)/samplesPerMeter);
-        double ts = countsToTS(decoded,channels[0].rxee.sl,channels[0].rxee.rs,short(Gr)*10,range,double(alpha),channels[0].corr);
+        double ts = countsToTS(decoded,channels[0].rxee.sl,channels[0].rxee.rs,short(Gr*10.0),range,double(alpha),channels[0].corr);
         if(ts < -600){
             ts = -200;
         }
@@ -202,7 +202,7 @@ void BiosonicsData::readDualSplitBeam(FILE *newFile, ushort ns, int pingNumber, 
         unsigned int amp = decode412FloatingPoint(count);
 
         double range = double(float(i)/samplesPerMeter);
-        double ts = countsToTS(amp,channels[0].rxee.sl,channels[0].rxee.rs,short(Gr)*10,range,double(alpha),channels[0].corr);
+        double ts = countsToTS(amp,channels[0].rxee.sl,channels[0].rxee.rs,short(Gr*10.0),range,double(alpha),channels[0].corr);
         if(ts < -600){
             ts = -200;
         }

@@ -391,6 +391,7 @@ void MainWindow::changeVideoUpperThreshold(int value){
 //---------------------------------------------------------------
 void MainWindow::closeEvent(QCloseEvent *event){
     this->quit();
+    event->ignore();
 }
 
 //---------------------------------------------------------------
@@ -439,8 +440,11 @@ bool MainWindow::eventFilter(QObject *obj, QEvent *event){
                 QApplication::activePopupWidget() != nullptr) {
                 return false;
             }
-            viewer->deleteMarks();
-            return true;
+            if(this->isActiveWindow()){
+                viewer->deleteMarks();
+                return true;
+            }
+            return false;
         case Qt::Key_Space:
             // Do not intercept Space if a modal dialog or popup menu is active
             if (QApplication::activeModalWidget() != nullptr ||
@@ -556,10 +560,26 @@ void MainWindow::exportData(){
                 start = end;
                 end = temp;
             }
+            if((end-start)<50){
+                QMessageBox msgBox;
+                msgBox.setText("Number of pings/frames was less than 50. Export not completed.");
+                msgBox.exec();
+                delete d;
+                return;
+            }
             saveFile = QFileDialog::getSaveFileName(this,tr("Export Data"),currentDirectory,tr("Sonar Files (*.ddf *.jsf *.raw *.smp)"));
-            tempByteArray = saveFile.toLocal8Bit();
-            name = tempByteArray.data();
-            sonarData->exportData(start,end,name);
+            if(QString::compare(fileName,saveFile,Qt::CaseInsensitive)==0){
+                QMessageBox msgBox;
+                msgBox.setText("Current file and exported have the same name, please choose another name.");
+                msgBox.exec();
+                delete d;
+                return;
+            }
+            else{
+                tempByteArray = saveFile.toLocal8Bit();
+                name = tempByteArray.data();
+                sonarData->exportData(start,end,name);
+            }
         }
     }
     delete d;
@@ -1010,6 +1030,7 @@ void MainWindow::loadSettings(){
     if((file = fopen("Last Setting.txt","r"))){
         fgets(lastFile,500,file);
         this->loadSettings(lastFile);
+        fclose(file);
     }
     else{
         addSetting();
@@ -1023,8 +1044,7 @@ void MainWindow::loadSettings(){
         configWindow->setGeometry(0,50,377,450);
         configName = QString("Settings.cfg");
         return;
-    }
-    fclose(file);
+    }    
 }
 
 //---------------------------------------------------------------
@@ -1113,6 +1133,15 @@ void MainWindow::loadSettings(char *name){
         fputs(configName.toLocal8Bit().data(),file);
     }
     fclose(file);
+}
+
+bool MainWindow::mayLeave() {
+    if (!sonarData || !viewer->getHasChanged()) return true;
+    switch (promptSave()) {
+    case QMessageBox::Save:    return save();
+    case QMessageBox::Discard: return true;
+    default:                   return false;
+    }
 }
 
 //---------------------------------------------------------------
@@ -1349,9 +1378,11 @@ int MainWindow::promptSave(){
 //  If a file has been loaded and modified, prompt to save before exiting.
 //---------------------------------------------------------------
 void MainWindow::quit(){
-    int result;
-
-    if(sonarData && viewer->getHasChanged()){
+    //int result;
+    if(this->mayLeave()){
+        exit(0);
+    }
+    /*if(sonarData && viewer->getHasChanged()){
         result = this->promptSave();
         switch(result){
         case QMessageBox::Save:
@@ -1363,7 +1394,7 @@ void MainWindow::quit(){
             break;
         }
     }
-    exit(0);
+    exit(0);*/
 }
 
 //---------------------------------------------------------------
@@ -1434,7 +1465,7 @@ void MainWindow::retrieveOperatorInitials(){
 //  sonar file but appending .txt to the end.  Overwrites any
 //  existing file with the same name.
 //---------------------------------------------------------------
-void MainWindow::save(){
+bool MainWindow::save(){
     FILE* file;
     MarkList *marks = viewer->getMarkList();
     char *name;
@@ -1444,14 +1475,14 @@ void MainWindow::save(){
 
     if(!sonarData){
         QMessageBox::information(this,tr("No Open File"),tr("No file open, cannot save"),QMessageBox::Ok);
-        return;
+        return false;
     }
     tempByteArray = newFileName.toLocal8Bit();
     name = tempByteArray.data();
 
     if((file = fopen(name,"w"))==nullptr){
         QMessageBox::information( this, tr("Error saving mark file"), tr("Error opening marks file, no marks saved"), QMessageBox::Ok);
-        return;
+        return false;
     }
     fprintf(file,"Version = %3.1f\n",2.0);
     fprintf(file,"File Name = %s\n",fileName.toLocal8Bit().data());
@@ -1467,6 +1498,7 @@ void MainWindow::save(){
     }
     fclose(file);
     viewer->setHasChanged(false);
+    return true;
 }
 
 //---------------------------------------------------------------
@@ -1652,7 +1684,9 @@ void MainWindow::setRotate(){
             ui->horizontalRuler->setUnitLabel(tr("meters"));
             ui->horizontalRuler->setDisplayTime(false);
             //ui->verticalRuler->setValuePerPixel(((float(sonarData->getEndTime().toSecsSinceEpoch())-float(sonarData->getStartTime().toSecsSinceEpoch()))/60.0f)/float(sonarData->getNumberOfPings()-1)*settingsDialog->getTimeScaler());
-            ui->verticalRuler->setValuePerPixel((float(sonarData->getStartTime().msecsTo(sonarData->getEndTime()))/60000.0f)/float(sonarData->getNumberOfPings()-1)/settingsDialog->getTimeScaler());
+            if(sonarData->getNumberOfPings()>1){
+                ui->verticalRuler->setValuePerPixel((float(sonarData->getStartTime().msecsTo(sonarData->getEndTime()))/60000.0f)/float(sonarData->getNumberOfPings()-1)/settingsDialog->getTimeScaler());
+            }
             ui->verticalRuler->setZeroValue(0);
             ui->verticalRuler->setLocationScaler(settingsDialog->getTimeScaler());
             ui->verticalRuler->setStartTime(sonarData->getStartTime());
@@ -1666,7 +1700,9 @@ void MainWindow::setRotate(){
             ui->verticalRuler->setUnitLabel(tr("meters"));
             ui->verticalRuler->setDisplayTime(false);
             //ui->horizontalRuler->setValuePerPixel(((float(sonarData->getEndTime().toSecsSinceEpoch())-float(sonarData->getStartTime().toSecsSinceEpoch()))/60.0f)/float(sonarData->getNumberOfPings()-1)*settingsDialog->getTimeScaler());
-            ui->horizontalRuler->setValuePerPixel((float(sonarData->getStartTime().msecsTo(sonarData->getEndTime()))/60000.0f)/float(sonarData->getNumberOfPings()-1)/settingsDialog->getTimeScaler());
+            if(sonarData->getNumberOfPings()>1){
+                ui->horizontalRuler->setValuePerPixel((float(sonarData->getStartTime().msecsTo(sonarData->getEndTime()))/60000.0f)/float(sonarData->getNumberOfPings()-1)/settingsDialog->getTimeScaler());
+            }
             ui->horizontalRuler->setZeroValue(0);
             ui->horizontalRuler->setLocationScaler(settingsDialog->getTimeScaler());
             ui->horizontalRuler->setStartTime(sonarData->getStartTime());
@@ -2012,7 +2048,7 @@ void MainWindow::writeSettings(){
     if(successful){
         if((file = fopen("Last Setting.txt","w"))){
             fputs(name,file);
-        }
-        fclose(file);
+            fclose(file);
+        }        
     }
 }

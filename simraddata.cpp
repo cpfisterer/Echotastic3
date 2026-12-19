@@ -237,7 +237,7 @@ PingList* SimradData::indexFile(FILE* filename){
             p = new Ping;
             p->numberOfSamples = int(numSamples);
             p->pingNumber = pingNumber;
-            p->fileLocation = int(currentOffset);
+            p->fileLocation = currentOffset;
             list->add(p);
             pingNumber++;
         }

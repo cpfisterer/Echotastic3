@@ -58,15 +58,15 @@ PingList* EdgeTechData::indexFile(FILE* filename){
                     p = new Ping;
                     p->numberOfSamples = header.numberOfSamples;
                     p->pingNumber = numberOfPings;
-                    p->fileLocation = int(currentOffset);
+                    p->fileLocation = currentOffset;
                     list->add(p);
                     numberOfPings++;
                     currentPing = int(header.pingNumber);
+                    endTime.setSecsSinceEpoch(uint(header.pingTime));
                 }
                 if(header.numberOfSamples>numberOfSamples){
                     numberOfSamples = header.numberOfSamples;
-                }
-                endTime.setSecsSinceEpoch(uint(header.pingTime));
+                }    
             }
             fseek(filename,header.numberOfSamples*sizeof(short),SEEK_CUR);
         }
@@ -82,7 +82,7 @@ PingList* EdgeTechData::indexFile(FILE* filename){
     fseek(filename,startOffset,SEEK_SET);
     if(numberOfPings > 0){
         numberOfSamples = (numberOfSamples*2)/sampleDivisor;
-        pingRate = float(uint(numberOfPings))/float(endTime.toMSecsSinceEpoch()-startTime.toMSecsSinceEpoch());
+        pingRate = float(1000.0)*float(uint(numberOfPings-1))/float(endTime.toMSecsSinceEpoch()-startTime.toMSecsSinceEpoch());
         maxRange = rangeOffset+float(numberOfSamples)/samplesPerMeter/2;
         minRange = rangeOffset-float(1*numberOfSamples)/samplesPerMeter/2;
         emit appendText(tr("Number of pings: %1").arg(numberOfPings));

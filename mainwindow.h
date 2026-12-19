@@ -98,6 +98,7 @@ protected:
     void loadMarks();
     void loadSettings();
     void loadSettings(char *name);
+    bool mayLeave();
     void openFile(char *fileName,QString type);
     void openFileAtIndex(int index);    
     int promptOverwrite();
@@ -134,7 +135,7 @@ private slots:
     void previousFile();
     void quit();
     void removeSetting();  
-    void save();
+    bool save();
     void saveSettings();
     void saveSettingsAs();
     void scrollToSelection(QModelIndexList selection);

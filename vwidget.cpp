@@ -691,13 +691,15 @@ void VWidget::mouseReleaseEvent(QMouseEvent *event){
 //  start of the file.
 //---------------------------------------------------------------
 void VWidget::nextFrame(){
-    if(frame->getFrameNumber() < (didsonData->getNumberOfPings()-2)){
-        frame->readFrame();
+    if(frame){
+        if(frame->getFrameNumber() < (didsonData->getNumberOfPings()-2)){
+            frame->readFrame();
+        }
+        else{
+            frame->goToFrame(0);
+        }
+        update();
     }
-    else{
-        frame->goToFrame(0);
-    }
-    update();
 }
 
 //---------------------------------------------------------------

@@ -105,7 +105,7 @@ bool PingList::remove(int index){
         else{
             get(index+1)->next = get(index-1);
         }
-        printf("Ping to be deleted %i  Location %i at index %i\n\n",p->pingNumber,p->fileLocation,index);
+        //printf("Ping to be deleted %i  Location %i at index %i\n\n",p->pingNumber,p->fileLocation,index);
         delete p;
         size--;
         if(pingArray){
@@ -121,13 +121,6 @@ bool PingList::remove(int index){
 //	Retrieves item at the position index in the array or linked list
 //----------------------------------------------------------------------
 Ping* PingList::get(int index){
-    /*Ping* current = head;
-
-        for(int i = count()-1;i > index && current != NULL;i--){
-                current = current->next;
-        }
-
-        return current;*/
     if(!pingArray)finalize();
     if(index>=0 && index<size) return pingArray[index];
     else return nullptr;

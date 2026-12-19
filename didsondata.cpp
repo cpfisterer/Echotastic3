@@ -23,7 +23,7 @@ DIDSONData::DIDSONData():SonarData()
 
 DIDSONData::~DIDSONData(){
     if(frame){
-        delete [] frame;
+        delete frame;
     }
 }
 
@@ -156,7 +156,7 @@ PingList *DIDSONData::indexFile(FILE *newFile){
         p = new Ping;
         p->numberOfSamples = numberOfSamples;
         p->pingNumber = i;
-        p->fileLocation = fileHeaderLength+i*frameLength;
+        p->fileLocation = int64_t(fileHeaderLength+i*frameLength);
         list->add(p);
     }
     fseeko(newFile,startOffset,SEEK_SET);

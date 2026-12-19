@@ -132,7 +132,7 @@ void DIDSONFrame::readFrameNoTVG(){
 }
 
 void DIDSONFrame::goToFrame(int frameNumber){
-    fseeko(file,off_t(ulong(fileHeaderLength)+ulong((frameNumber*frameLength))),SEEK_SET);
+    fseeko(file,off_t(int64_t(fileHeaderLength)+int64_t((frameNumber*frameLength))),SEEK_SET);
     readFrame();
 }
 

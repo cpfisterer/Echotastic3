@@ -171,6 +171,7 @@ void EWidget::addMark(Mark *mark){
     if(mark != nullptr){
         strcpy(mark->op,op);
         marks->add(mark);
+        hasChanged = true;
         emit markDataChanged();
         this->update();
     }
